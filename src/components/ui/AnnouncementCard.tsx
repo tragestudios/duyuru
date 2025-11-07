@@ -15,6 +15,8 @@ export default function AnnouncementCard({ announcement, onClick }: Announcement
         return 'bg-green-100 text-green-800';
       case 'uyarı':
         return 'bg-red-100 text-red-800';
+      case 'iş imkanları':
+        return 'bg-purple-100 text-purple-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -63,11 +65,11 @@ export default function AnnouncementCard({ announcement, onClick }: Announcement
       )}`}
     >
       {/* Image */}
-      <div className="relative overflow-hidden rounded-t-lg">
-        <img 
-          src={announcement.gorselUrl} 
+      <div className="relative overflow-hidden rounded-t-lg bg-white flex items-center justify-center">
+        <img
+          src={announcement.gorselUrl}
           alt={announcement.baslik}
-          className="w-full h-48 object-cover transition-transform duration-500 hover:scale-110"
+          className="w-full h-48 object-contain transition-transform duration-500 hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
         <div className="absolute top-3 right-3 transform transition-all duration-300 hover:scale-110">

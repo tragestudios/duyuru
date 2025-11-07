@@ -12,59 +12,21 @@ export interface Duyuru {
 
 export const mockDuyurular: Duyuru[] = [
   {
-    id: '1',
-    baslik: 'Yeni Sistem Güncellemesi',
-    aciklama: 'Sistemimizde yapılan son güncellemeler hakkında bilgi almak için bu duyuruyu okuyun.',
-    detayliAciklama: 'Bu güncelleme ile birlikte sistemimizde performans iyileştirmeleri yapıldı. Yeni özellikler arasında gelişmiş arama sistemi, daha hızlı yükleme süreleri ve geliştirilmiş kullanıcı arayüzü bulunmaktadır. Ayrıca güvenlik açıkları kapatılmış ve sistem kararlılığı artırılmıştır. Güncelleme otomatik olarak uygulanacaktır.',
-    kategori: 'güncelleme',
-    oncelik: 'yüksek',
-    yayinlanma_tarihi: '2024-11-06T10:00:00Z',
-    olusturulma_tarihi: '2024-11-06T09:30:00Z',
-    gorselUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
-  },
-  {
-    id: '2',
-    baslik: 'Önemli Bakım Bildirimi',
-    aciklama: 'Yarın saat 02:00-04:00 arası planlı bakım çalışması yapılacaktır. Bu süre zarfında hizmet kesintisi yaşanabilir.',
-    detayliAciklama: 'Sistem bakımı kapsamında sunucu altyapısında önemli güncellemeler yapılacaktır. Bu süre zarfında tüm hizmetler geçici olarak durduruluacktır. Bakım çalışması tamamlandığında sistem normal çalışma düzenine dönecektir. Kullanıcılarımızdan anlayış bekliyoruz.',
-    kategori: 'uyarı',
-    oncelik: 'yüksek',
-    yayinlanma_tarihi: '2024-11-05T15:30:00Z',
-    olusturulma_tarihi: '2024-11-05T15:00:00Z',
-    gorselUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop',
-  },
-  {
-    id: '3',
-    baslik: 'Yeni Özellikler Eklendi',
-    aciklama: 'Uygulamaya yeni özellikler eklendi. Detaylar için lütfen yardım dökümanlarını inceleyin.',
-    detayliAciklama: 'Kullanıcı deneyimini geliştirmek amacıyla uygulamaya birçok yeni özellik eklendi. Bunlar arasında gelişmiş filtreleme seçenekleri, karanlık mod desteği, gelişmiş bildirim sistemi ve mobil cihazlarda daha iyi performans yer almaktadır. Ayrıca kullanıcı arayüzü tamamen yenilendi.',
-    kategori: 'haber',
-    oncelik: 'orta',
-    yayinlanma_tarihi: '2024-11-04T12:15:00Z',
-    olusturulma_tarihi: '2024-11-04T11:45:00Z',
-    gorselUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop',
-  },
-  {
-    id: '4',
-    baslik: 'Güvenlik Güncelleme Bildirimi',
-    aciklama: 'Sistemin güvenliği için önemli bir güncelleme yayınlandı. Tüm kullanıcıların uygulamayı güncellemesi önerilir.',
-    detayliAciklama: 'Güvenlik araştırmacıları tarafından bildirilen güvenlik açıkları kapatılmıştır. Bu güncelleme ile birlikte veri şifreleme algoritmaları güçlendirilmiş ve kullanıcı verilerinin güvenliği artırılmıştır. Ayrıca iki faktörlü kimlik doğrulama sistemi geliştirilmiştir.',
-    kategori: 'güncelleme',
-    oncelik: 'yüksek',
-    yayinlanma_tarihi: '2024-11-03T08:00:00Z',
-    olusturulma_tarihi: '2024-11-03T07:30:00Z',
-    gorselUrl: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=400&fit=crop',
-  },
-  {
-    id: '5',
-    baslik: 'Haftalık Haber Bülteni',
-    aciklama: 'Bu hafta yaşanan gelişmeler ve yeni projeler hakkında bilgi edinin.',
-    detayliAciklama: 'Bu hafta ekibimiz tarafından gerçekleştirilen çalışmalar ve gelecek dönemde planladığımız yenilikler hakkında detaylı bilgiler. Ayrıca kullanıcı geri bildirimlerine dayalı iyileştirmeler ve yeni partnerlik anlaşmaları hakkında güncellemeler bulabilirsiniz.',
-    kategori: 'haber',
-    oncelik: 'düşük',
-    yayinlanma_tarihi: '2024-11-01T14:00:00Z',
-    olusturulma_tarihi: '2024-11-01T13:30:00Z',
-    gorselUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=400&fit=crop',
+    id: "1",
+    baslik: "Staj ve İş İmkanları - JuniusApp & JtalentHub İş Birliği",
+    aciklama: "Topluluğumuz JuniusApp, JtalentHub, JuniusTech gibi şirketlerle iş birliği yaparak üyelerimize staj ve iş imkanları sunuyor.",
+    detayliAciklama: `Merhaba arkadaşlar,
+
+Sizlere staj ve iş imkanı için belirli görüşmeler yaptığımızı sunumlarda da bireysel konuşma yapmak için gelenlerle de paylaşıyorduk. JuniusApp, JtalentHub, JuniusTech gibi birçok alt şirketi bulunan bir yer ile uzun süredir başlangıçta sadece iş görüşmesi olarak başlayan yer ile topluluk olarak iş birliği için görüşüyoruz. Çalışma stilleri Shareolder ve Freelancer olarak ilerliyor. Burada shareolder kısmında sizin geliştirdiğiniz ya da mevcut bir fikriniz için ilerlerken Freelancer kısmında da kurdukları yapıda mevcut projelere sizleri dahil ederek iki yapıda da pay bazlı bir sistem ile çalışıyorlar.
+
+Bizim topluluğumuzu ve okulumuzdaki yaptığımız ve yapmayı amaçladığımız etkinlikleri, okul içerisinde geliştirilen tasarım projelerinin içeriğini yaptığımız toplantılarda onlar ile paylaşarak bunun güzel bir ilişki olacağını ilettik. Yaptıkları geri dönüşte yakın zamanda ilan açmayı düşündüklerini ama görüşmeler sonucunda bizim topluluğumuzdaki insan kaynağının varlığını bildikleri için ilk olarak topluluğumuz ile denemek istediler. Bizden şuan staj değilde iş için arayışta olduğundan iş deneyimi olmasa bile geliştirdiği projeler ve deneyimlediği teknolojiler olan yani tecrübesi olan arkadaşlar ile görüşmeler gerçekleştirerek referans olduğumuz kişileri iletmemizi istediler. Okulumuzdaki sistemin detaylarını da iletince süreç olumlu ilerler ise orada staj imkanı için tekrar görüşme yapılabileceğini ilettiler.
+
+Burada bizlerinde yaşadığı staj ve iş bulma zamanının zorluğunu sizlerin yaşamaması için bir çaba gösteriyoruz. Şuan için bir sayı belirtmediler fakat önümüzdeki hafta toplantıları olduğu için pazar gününe kadar referans olunacak arkadaşların belirtilmesini istediler bu yüzden süreci güzel ilerletirsek bu bağlantının hem topluluk açısından hem de gelecek açısından güzel olacağını düşünüyoruz.`,
+    kategori: "İş İmkanları",
+    oncelik: "Yüksek",
+    yayinlanma_tarihi: "2025-11-07",
+    olusturulma_tarihi: "2025-11-07",
+    gorselUrl: "/src/assets/resim1.png"
   }
 ];
 

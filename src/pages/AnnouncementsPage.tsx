@@ -7,11 +7,10 @@ import AnnouncementDialog from '../components/ui/AnnouncementDialog';
 import { Loader2, AlertCircle } from 'lucide-react';
 
 interface AnnouncementsPageProps {
-  onBackClick: () => void;
   onMenuClick: (action: string) => void;
 }
 
-const AnnouncementsPage = ({ onBackClick, onMenuClick }: AnnouncementsPageProps) => {
+const AnnouncementsPage = ({ onMenuClick }: AnnouncementsPageProps) => {
   const [duyurular, setDuyurular] = useState<Duyuru[]>([]);
   const [filtrelenmişDuyurular, setFiltrelenmişDuyurular] = useState<Duyuru[]>([]);
   const [seçiliKategori, setSeçiliKategori] = useState('tümü');
@@ -71,7 +70,7 @@ const AnnouncementsPage = ({ onBackClick, onMenuClick }: AnnouncementsPageProps)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-      <AnnouncementHeader onBackClick={onBackClick} onMenuClick={onMenuClick} />
+      <AnnouncementHeader onMenuClick={onMenuClick} />
 
       <div className="max-w-6xl mx-auto px-4 py-12 animate-on-load animate-fadeInUp animate-delay-300">
         <FilterBar
@@ -109,8 +108,8 @@ const AnnouncementsPage = ({ onBackClick, onMenuClick }: AnnouncementsPageProps)
                 className="animate-on-load animate-fadeInUp"
                 style={{ animationDelay: `${index * 150}ms` }}
               >
-                <AnnouncementCard 
-                  announcement={duyuru} 
+                <AnnouncementCard
+                  announcement={duyuru}
                   onClick={() => duyuruAç(duyuru)}
                 />
               </div>
