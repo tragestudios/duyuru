@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getDuyurular, Duyuru } from '../lib/database';
 import AnnouncementHeader from '../components/AnnouncementHeader';
-import FilterBar from '../components/ui/FilterBar';
 import AnnouncementCard from '../components/ui/AnnouncementCard';
 import AnnouncementDialog from '../components/ui/AnnouncementDialog';
 import { Loader2, AlertCircle } from 'lucide-react';
@@ -12,8 +11,6 @@ interface AnnouncementsPageProps {
 
 const AnnouncementsPage = ({ onMenuClick }: AnnouncementsPageProps) => {
   const [duyurular, setDuyurular] = useState<Duyuru[]>([]);
-  const [filtrelenmişDuyurular, setFiltrelenmişDuyurular] = useState<Duyuru[]>([]);
-  const [seçiliKategori, setSeçiliKategori] = useState('tümü');
   const [yükleniyor, setYükleniyor] = useState(true);
   const [hata, setHata] = useState<string | null>(null);
   const [seçiliDuyuru, setSeçiliDuyuru] = useState<Duyuru | null>(null);
@@ -30,16 +27,6 @@ const AnnouncementsPage = ({ onMenuClick }: AnnouncementsPageProps) => {
 
     return () => clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    if (seçiliKategori === 'tümü') {
-      setFiltrelenmişDuyurular(duyurular);
-    } else {
-      setFiltrelenmişDuyurular(
-        duyurular.filter((d: Duyuru) => d.kategori.toLowerCase() === seçiliKategori)
-      );
-    }
-  }, [seçiliKategori, duyurular]);
 
   const duyurularıGetir = async () => {
     try {
@@ -73,11 +60,6 @@ const AnnouncementsPage = ({ onMenuClick }: AnnouncementsPageProps) => {
       <AnnouncementHeader onMenuClick={onMenuClick} />
 
       <div className="max-w-6xl mx-auto px-4 py-12 animate-on-load animate-fadeInUp animate-delay-300">
-        <FilterBar
-          selectedCategory={seçiliKategori}
-          onCategoryChange={setSeçiliKategori}
-        />
-
         {yükleniyor && (
           <div className="flex flex-col items-center justify-center py-20">
             <Loader2 size={48} className="text-[#f7c31f] animate-spin mb-4" />
@@ -92,17 +74,16 @@ const AnnouncementsPage = ({ onMenuClick }: AnnouncementsPageProps) => {
           </div>
         )}
 
-        {!yükleniyor && !hata && filtrelenmişDuyurular.length === 0 && (
+        {!yükleniyor && !hata && duyurular.length === 0 && (
           <div className="text-center py-20 animate-fadeInUp">
             <div className="text-6xl mb-4 animate-bounce-slow">📢</div>
             <p className="text-gray-500 text-lg">Duyuru bulunamadı</p>
-            <p className="text-gray-400 text-sm mt-2">Farklı bir kategori seçmeyi deneyin</p>
           </div>
         )}
 
-        {!yükleniyor && !hata && filtrelenmişDuyurular.length > 0 && (
+        {!yükleniyor && !hata && duyurular.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filtrelenmişDuyurular.map((duyuru: Duyuru, index: number) => (
+            {duyurular.map((duyuru: Duyuru, index: number) => (
               <div
                 key={duyuru.id}
                 className="animate-on-load animate-fadeInUp"

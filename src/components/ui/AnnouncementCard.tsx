@@ -1,4 +1,4 @@
-import { Calendar, Tag } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import { Duyuru } from '../src/lib/database';
 
 interface AnnouncementCardProps {
@@ -22,47 +22,19 @@ export default function AnnouncementCard({ announcement, onClick }: Announcement
     }
   };
 
-  const getPriorityStyles = (oncelik: string) => {
-    switch (oncelik.toLowerCase()) {
-      case 'yüksek':
-        return 'border-l-4 border-[#384150]';
-      case 'orta':
-        return 'border-l-4 border-[#f7c31f]';
-      case 'düşük':
-        return 'border-l-4 border-gray-300';
-      default:
-        return 'border-l-4 border-gray-300';
-    }
-  };
-
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('tr-TR', {
-      month: 'short',
       day: 'numeric',
+      month: 'long',
       year: 'numeric',
     });
-  };
-
-  const getPriorityLabel = (oncelik: string) => {
-    switch (oncelik.toLowerCase()) {
-      case 'yüksek':
-        return 'Yüksek Öncelik';
-      case 'orta':
-        return 'Orta Öncelik';
-      case 'düşük':
-        return 'Düşük Öncelik';
-      default:
-        return 'Normal Öncelik';
-    }
   };
 
   return (
     <div
       onClick={onClick}
-      className={`bg-white rounded-lg shadow-md cursor-pointer p-0 card-hover ${getPriorityStyles(
-        announcement.oncelik
-      )}`}
+      className="bg-white rounded-lg shadow-md cursor-pointer p-0 card-hover"
     >
       {/* Image */}
       <div className="relative overflow-hidden rounded-t-lg bg-white flex items-center justify-center">
@@ -91,15 +63,9 @@ export default function AnnouncementCard({ announcement, onClick }: Announcement
         
         <p className="text-gray-700 mb-4 leading-relaxed line-clamp-3">{announcement.aciklama}</p>
 
-        <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
-          <div className="flex items-center gap-1 transition-colors duration-300 hover:text-[#384150]">
-            <Calendar size={16} />
-            <span>{formatDate(announcement.yayinlanma_tarihi)}</span>
-          </div>
-          <div className="flex items-center gap-1 transition-colors duration-300 hover:text-[#384150]">
-            <Tag size={16} />
-            <span>{getPriorityLabel(announcement.oncelik)}</span>
-          </div>
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+          <Calendar size={16} />
+          <span>{formatDate(announcement.yayinlanma_tarihi)}</span>
         </div>
 
         <div className="text-center">

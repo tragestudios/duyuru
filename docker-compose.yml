@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  duyuru-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: duyuru-website
+    ports:
+      - "127.0.0.1:8081:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    networks:
+      - duyuru-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  duyuru-network:
+    driver: bridge

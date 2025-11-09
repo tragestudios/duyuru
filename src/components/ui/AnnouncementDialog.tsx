@@ -1,4 +1,4 @@
-import { X, Calendar, Tag } from 'lucide-react';
+import { X, Calendar, MessageCircle } from 'lucide-react';
 import { Duyuru } from '../lib/database';
 import { useEffect } from 'react';
 
@@ -14,21 +14,13 @@ export default function AnnouncementDialog({ isOpen, onClose, announcement }: An
       // Dialog açıldığında body scroll'u devre dışı bırak ve scrollbar kaymasını önle
       const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       const body = document.body;
-      
+
       body.style.overflow = 'hidden';
       body.style.paddingRight = `${scrollbarWidth}px`;
-      
-      // Prevent scroll on touch devices
-      const preventDefault = (e: TouchEvent) => {
-        e.preventDefault();
-      };
-      
-      document.addEventListener('touchmove', preventDefault, { passive: false });
-      
+
       return () => {
         body.style.overflow = '';
         body.style.paddingRight = '';
-        document.removeEventListener('touchmove', preventDefault);
       };
     }
   }, [isOpen]);
@@ -60,21 +52,10 @@ export default function AnnouncementDialog({ isOpen, onClose, announcement }: An
         return 'bg-green-100 text-green-800';
       case 'uyarı':
         return 'bg-red-100 text-red-800';
+      case 'iş imkanları':
+        return 'bg-purple-100 text-purple-800';
       default:
         return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  const getPriorityLabel = (oncelik: string) => {
-    switch (oncelik.toLowerCase()) {
-      case 'yüksek':
-        return 'Yüksek Öncelik';
-      case 'orta':
-        return 'Orta Öncelik';
-      case 'düşük':
-        return 'Düşük Öncelik';
-      default:
-        return 'Normal Öncelik';
     }
   };
 
@@ -85,9 +66,22 @@ export default function AnnouncementDialog({ isOpen, onClose, announcement }: An
       year: 'numeric',
       month: 'long',
       day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
     });
+  };
+
+  const contacts = [
+    { name: 'Levent Aslan', phone: '905537743726' },
+    { name: 'Burçin Güngör', phone: '905318427406' },
+    { name: 'Emre Bahçeci', phone: '905363279351' },
+    { name: 'Eda Nur Urtekin', phone: '905382909179' },
+    { name: 'Reyhan Yanıkoğlu', phone: '905308219197' },
+    { name: 'Sevde Nur Yıldız', phone: '905519742530' },
+    { name: 'Zeynep Akdeniz', phone: '905422816652' },
+    { name: 'Emirhan Arslan', phone: '905445671307' },
+  ];
+
+  const openWhatsApp = (phone: string) => {
+    window.open(`https://wa.me/${phone}`, '_blank');
   };
 
   return (
@@ -124,45 +118,65 @@ export default function AnnouncementDialog({ isOpen, onClose, announcement }: An
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <h1 className="text-3xl font-bold text-[#384150] mb-4">
             {announcement.baslik}
           </h1>
 
-          <div className="flex items-center gap-6 mb-6 text-sm text-gray-600">
-            <div className="flex items-center gap-2 transition-colors duration-300 hover:text-[#384150]">
-              <Calendar size={16} />
-              <span>{formatDate(announcement.yayinlanma_tarihi)}</span>
-            </div>
-            <div className="flex items-center gap-2 transition-colors duration-300 hover:text-[#384150]">
-              <Tag size={16} />
-              <span>{getPriorityLabel(announcement.oncelik)}</span>
-            </div>
+          <div className="flex items-center gap-2 mb-6 text-sm text-gray-600">
+            <Calendar size={16} />
+            <span>{formatDate(announcement.yayinlanma_tarihi)}</span>
           </div>
 
           <div className="prose max-w-none">
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+            <p className="text-lg text-gray-700 mb-6 leading-relaxed text-justify">
               {announcement.aciklama}
             </p>
-            
+
             <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-6 transition-all duration-300 hover:shadow-md">
               <h3 className="text-xl font-semibold text-[#384150] mb-3 flex items-center gap-2">
                 <div className="w-1 h-6 bg-[#f7c31f] rounded"></div>
                 Detaylı Bilgi
               </h3>
-              <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+              <p className="text-gray-700 leading-relaxed whitespace-pre-line text-justify">
                 {announcement.detayliAciklama}
               </p>
             </div>
           </div>
 
-          <div className="mt-8 flex justify-end">
-            <button
-              onClick={onClose}
-              className="bg-[#384150] text-white px-6 py-3 rounded-lg button-hover"
-            >
-              Kapat
-            </button>
+          <div className="mt-8">
+            <div className="bg-gradient-to-r from-green-50 to-green-100 rounded-lg p-6 mb-6">
+              <h3 className="text-xl font-semibold text-[#384150] mb-4 flex items-center gap-2">
+                <MessageCircle className="text-green-600" size={24} />
+                İletişim
+              </h3>
+              <div className="bg-red-100 border-2 border-red-300 rounded-lg p-4 mb-4">
+                <p className="text-red-800 font-bold text-center">
+                  Altta iletişime geçebileceğiniz kişilerin üzerine tıklayarak Whatsapp üzerinden ulaşabilirsiniz.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {contacts.map((contact, index) => (
+                  <button
+                    key={index}
+                    onClick={() => openWhatsApp(contact.phone)}
+                    className="flex items-center gap-2 bg-white hover:bg-green-50 text-gray-700 hover:text-green-700 px-4 py-3 rounded-lg transition-all duration-300 shadow-sm hover:shadow-md border border-gray-200 hover:border-green-300"
+                  >
+                    <MessageCircle size={18} className="text-green-600" />
+                    <span className="font-medium">{contact.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex justify-end">
+              <button
+                onClick={onClose}
+                className="bg-[#384150] text-white px-6 py-3 rounded-lg button-hover"
+              >
+                Kapat
+              </button>
+            </div>
           </div>
         </div>
       </div>
