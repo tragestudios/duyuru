@@ -1,0 +1,11 @@
+# robots.txt for BBCLUB Announcements
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://bilgi.bbclub.space/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 10
